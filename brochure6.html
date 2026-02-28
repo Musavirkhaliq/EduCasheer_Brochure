@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduCasheer - Mathematics for Computer Science</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-black: #1a1a1a;
+    --dark-gray: #2d2d2d;
+    --medium-gray: #4a4a4a;
+    --charcoal: #333333;
+    --accent-orange: #f97316;
+    --accent-blue: #3b82f6;
+    --accent-amber: #f59e0b;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-emerald: #059669;
+    --accent-teal: #14b8a6;
+    --paper-white: #ffffff;
+    --off-white: #f8f9fa;
+    --light-gray: #e9ecef;
+    --border-gray: #dee2e6;
+    --screen-bg: #0a0f14;
+    --screen-card: #0f1419;
+    --text-xs: 8px;
+    --text-sm: 10px;
+    --text-base: 12px;
+    --text-lg: 14px;
+    --text-xl: 18px;
+    --text-2xl: 24px;
+    --text-3xl: 32px;
+    --text-4xl: 42px;
+    --leading-tight: 1.2;
+    --leading-snug: 1.35;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+    --leading-loose: 1.8;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--screen-bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 15px 10px;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .poster {
+    width: 210mm;
+    min-height: 297mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-white);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  /* ===== HEADER STYLES ===== */
+  .header {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  /* Geometric decorative elements */
+  .geo-triangle {
+    position: absolute;
+    top: 20px; left: 40%;
+    width: 0; height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid #3b82f6;
+    opacity: 0.08;
+  }
+
+  .geo-square {
+    position: absolute;
+    top: 60px; right: 25%;
+    width: 40px; height: 40px;
+    background: #06b6d4;
+    transform: rotate(45deg);
+    opacity: 0.08;
+  }
+
+  .geo-circle {
+    position: absolute;
+    bottom: 30px; right: 10%;
+    width: 80px; height: 80px;
+    border: 3px solid #06b6d4;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+
+  .header-dots {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.5;
+  }
+
+  .header-bg-text {
+    position: absolute;
+    bottom: -10px;
+    right: -8px;
+    font-family: var(--font-heading);
+    font-size: 100px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .header-diagonal {
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-top: 160px solid rgba(59, 130, 246, 0.12);
+    border-left: 130px solid transparent;
+  }
+
+  .header-circle-1 {
+    position: absolute;
+    top: -40px; left: 25%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+  }
+
+  .header-circle-2 {
+    position: absolute;
+    bottom: -40px; left: 15px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+  }
+
+  .header-topstrip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 12mm 3px;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-tagline {
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 10px;
+  }
+
+  .logo-img {
+    height: 32px;
+    width: auto;
+  }
+
+  .header-badges {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 6px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 7px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-blue {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: white;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+  }
+
+  .badge-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .header-hero {
+    padding: 3px 12mm 6px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .hero-left { flex: 1; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    color: #60a5fa;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    background: #60a5fa;
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .hero-title .accent {
+    color: #93c5fd;
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    line-height: var(--leading-relaxed);
+    max-width: 240px;
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    min-width: 130px;
+  }
+
+  .stat-icon { font-size: 0; flex-shrink: 0; width: 0; }
+
+  .stat-val {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 7px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+    text-transform: uppercase;
+  }
+
+  .header-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-cyan) 50%, #06b6d4 100%);
+  }
+
+  /* ===== BODY STYLES ===== */
+  .body {
+    flex: 1;
+    padding: 4mm 10mm 4mm;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    background: var(--off-white);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #cbd5e1 0%, transparent 100%);
+  }
+
+  /* Learning Outcomes Grid */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .outcome-card {
+    background: linear-gradient(135deg, var(--paper-white) 0%, var(--off-white) 100%);
+    border: 1px solid var(--border-gray);
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+    padding-left: 12px;
+  }
+
+  .outcome-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent-blue);
+    border-radius: 6px 0 0 6px;
+  }
+
+  .outcome-card:nth-child(2)::before,
+  .outcome-card:nth-child(5)::before {
+    background: var(--accent-cyan);
+  }
+
+  .outcome-card:nth-child(3)::before,
+  .outcome-card:nth-child(6)::before {
+    background: var(--accent-blue);
+  }
+
+  .outcome-card:hover {
+    transform: translateX(3px);
+    border-color: var(--accent-blue);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .outcome-icon {
+    font-size: 0;
+    flex-shrink: 0;
+    width: 4px;
+    height: 20px;
+    background: var(--accent-blue);
+    border-radius: 2px;
+    display: none;
+  }
+
+  .outcome-text {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--dark-gray);
+    line-height: 1.3;
+  }
+
+  /* Module Cards */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .module-card {
+    background: var(--paper-white);
+    border: 1px solid var(--border-gray);
+    border-radius: 6px;
+    padding: 10px 10px 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+  }
+
+  .module-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .module-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-top: 25px solid var(--light-gray);
+    opacity: 0.5;
+  }
+
+  .module-card:nth-child(odd)::before {
+    background: linear-gradient(180deg, var(--accent-cyan) 0%, #0891b2 100%);
+  }
+
+  .module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+
+  .module-num {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: var(--accent-blue);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .module-card:nth-child(odd) .module-num {
+    color: #0891b2;
+  }
+
+  .module-card:nth-child(odd) .module-icon {
+    color: #0891b2;
+  }
+
+  .module-icon { 
+    font-size: 14px; 
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+  }
+
+  .module-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-black);
+    line-height: var(--leading-snug);
+    margin-bottom: 5px;
+    font-family: var(--font-body);
+  }
+
+  .module-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .tag {
+    font-size: 7px;
+    background: var(--light-gray);
+    color: var(--medium-gray);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 500;
+    border: 1px solid var(--border-gray);
+    letter-spacing: 0.2px;
+  }
+
+  /* Tools Section */
+  .tools-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: all 0.2s;
+    border: 1px solid;
+  }
+
+  .tc-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  .tc-orange { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+  .tc-cyan { background: #cffafe; color: #155e75; border-color: #67e8f9; }
+  .tc-amber { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+  .tc-slate { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .tc-indigo { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+  .tc-green { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+  .tc-teal { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+
+  .tool-chip:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Assessment Section */
+  .assessment-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .assess-card {
+    background: var(--paper-white);
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+  }
+
+  .assess-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  }
+
+  .assess-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 15%; right: 15%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    transition: height 0.3s ease;
+  }
+
+  .assess-card:hover::after {
+    height: 4px;
+  }
+
+  .assess-num {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-black);
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+
+  .assess-label {
+    font-size: 7px;
+    font-weight: 600;
+    color: var(--medium-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Who Should Enroll */
+  .enroll-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .enroll-card {
+    background: var(--paper-white);
+    border: 1px solid var(--border-gray);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .enroll-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+  }
+
+  .enroll-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-black);
+    margin-bottom: 3px;
+  }
+
+  .enroll-desc {
+    font-size: 8px;
+    color: var(--medium-gray);
+    line-height: 1.3;
+  }
+
+  /* ===== FOOTER STYLES ===== */
+  .footer {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+    padding: 6mm 10mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .footer-bg-gradient {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(20, 184, 166, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), #06b6d4, var(--accent-blue), #3b82f6);
+  }
+
+  /* Footer decorative elements */
+  .footer-decor-1 {
+    position: absolute;
+    left: 8%; bottom: -30px;
+    width: 100px; height: 100px;
+    border: 2px solid rgba(6, 182, 212, 0.15);
+    border-radius: 50%;
+  }
+
+  .footer-decor-2 {
+    position: absolute;
+    right: 25%; top: -20px;
+    width: 0; height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 35px solid rgba(59, 130, 246, 0.12);
+  }
+
+  .footer-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-name {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .footer-name span { 
+    color: #60a5fa;
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-tagline {
+    font-size: 9px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .footer-divider {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.2), transparent);
+    flex-shrink: 0;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-contact-icon {
+    font-size: 12px;
+    filter: grayscale(0.3);
+  }
+
+  .footer-contact-text {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-qr-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    background: white;
+    padding: 2px;
+  }
+
+  .footer-qr-label {
+    font-size: 7px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-cta-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .footer-cta-url {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+  }
+
+  .footer-badge {
+    font-size: 7px;
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* Legacy styles for reference */
+  .footer-meta, .footer-circle, .footer-shape-1, .footer-shape-2 { display: none; }
+
+  /* ===== PRINT STYLES ===== */
+  @page { size: A4; margin: 0; }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    
+    body {
+      background: white !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    
+    .poster {
+      box-shadow: none !important;
+      width: 210mm !important;
+      min-height: 297mm !important;
+      margin: 0 !important;
+    }
+    
+    .header-dots, .geo-triangle, .geo-square, .geo-circle,
+    .header-bg-text, .header-diagonal, .header-circle-1,
+    .header-circle-2, .footer-circle, .footer-shape-1,
+    .footer-shape-2 { display: none !important; }
+    
+    .header {
+      background: #2563eb !important;
+      padding-bottom: 2px !important;
+    }
+    
+    .header-topstrip {
+      padding: 8px 15mm 6px !important;
+      border-bottom-color: rgba(255,255,255,0.15) !important;
+    }
+    
+    .logo-tagline {
+      font-size: 8px !important;
+      color: rgba(255,255,255,0.7) !important;
+      border-left-color: rgba(255,255,255,0.2) !important;
+    }
+    
+    .hero-title {
+      color: #ffffff !important;
+      font-size: 22px !important;
+    }
+    
+    .hero-title .accent { color: #93c5fd !important; }
+    
+    .hero-desc {
+      color: rgba(255,255,255,0.85) !important;
+      font-size: 11px !important;
+    }
+    
+    .stat-pill {
+      background: rgba(255,255,255,0.12) !important;
+      border-color: rgba(255,255,255,0.2) !important;
+      min-width: 140px !important;
+    }
+    
+    .stat-val { color: #ffffff !important; font-size: 13px !important; }
+    .stat-label { color: rgba(255,255,255,0.7) !important; }
+    .eyebrow { color: #60a5fa !important; }
+    .eyebrow::before { background: #60a5fa !important; }
+    
+    .body {
+      padding: 3mm 8mm 3mm !important;
+      background: white !important;
+      gap: 2mm !important;
+    }
+    
+    .section-label {
+      color: var(--accent-blue) !important;
+      font-size: 8px !important;
+      margin-bottom: 5px !important;
+    }
+    
+    .section-label::after {
+      background: linear-gradient(90deg, #94a3b8 0%, transparent 100%) !important;
+    }
+
+    .outcome-card {
+      background: white !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    .outcome-icon { background: #f1f5f9 !important; }
+    
+    .module-card {
+      background: white !important;
+      border-color: #cbd5e1 !important;
+      padding: 8px 10px !important;
+      box-shadow: none !important;
+    }
+    
+    .module-card::before { width: 3px !important; }
+    .module-card::after { display: none !important; }
+    
+    .module-name {
+      color: var(--ink-black) !important;
+      font-size: 9.5px !important;
+    }
+    
+    .module-num { font-size: 6px !important; }
+    .module-icon { font-size: 12px !important; }
+    
+    .tag {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      border-color: #e2e8f0 !important;
+      font-size: 7px !important;
+      padding: 2px 6px !important;
+    }
+    
+    .tool-chip {
+      font-size: 9px !important;
+      padding: 5px 10px !important;
+    }
+    
+    .tc-blue { background: #dbeafe !important; color: #1e40af !important; border-color: #93c5fd !important; }
+    .tc-orange { background: #ffedd5 !important; color: #c2410c !important; border-color: #fdba74 !important; }
+    .tc-cyan { background: #cffafe !important; color: #155e75 !important; border-color: #67e8f9 !important; }
+    .tc-amber { background: #fef3c7 !important; color: #b45309 !important; border-color: #fcd34d !important; }
+    .tc-slate { background: #f1f5f9 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
+    .tc-indigo { background: #e0e7ff !important; color: #3730a3 !important; border-color: #a5b4fc !important; }
+    .tc-green { background: #d1fae5 !important; color: #065f46 !important; border-color: #6ee7b7 !important; }
+    .tc-teal { background: #ccfbf1 !important; color: #115e59 !important; border-color: #5eead4 !important; }
+    
+    .assess-card {
+      background: white !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: none !important;
+      padding: 8px 6px !important;
+    }
+    
+    .assess-num { color: var(--ink-black) !important; font-size: 20px !important; }
+    .assess-label { color: #475569 !important; font-size: 7px !important; }
+    
+    .enroll-card {
+      background: white !important;
+      border-color: #cbd5e1 !important;
+      padding: 6px !important;
+    }
+    
+    .enroll-title { font-size: 9px !important; color: var(--ink-black) !important; }
+    .enroll-desc { font-size: 7px !important; color: #475569 !important; }
+    
+    .assess-card::after {
+      height: 2px !important;
+      background: var(--accent-blue) !important;
+    }
+    
+    .footer {
+      background: #2563eb !important;
+      padding: 4mm 10mm !important;
+    }
+    
+    .footer::before {
+      height: 3px !important;
+      background: var(--accent-blue) !important;
+    }
+    
+    .footer-bg-gradient, .footer-decor-1, .footer-decor-2 { 
+      display: none !important; 
+    }
+    
+    .footer-logo { height: 28px !important; }
+    .footer-name { 
+      color: #ffffff !important; 
+      font-size: 18px !important; 
+    }
+    .footer-name span { 
+      color: #60a5fa !important;
+      background: none !important;
+      -webkit-text-fill-color: #60a5fa !important;
+    }
+    .footer-tagline { 
+      color: rgba(255,255,255,0.6) !important; 
+      font-size: 7px !important; 
+    }
+    .footer-divider { 
+      background: rgba(255,255,255,0.2) !important; 
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-dots"></div>
+      <div class="geo-triangle"></div>
+      <div class="geo-square"></div>
+      <div class="geo-circle"></div>
+      <div class="header-bg-text">MATH</div>
+      <div class="header-diagonal"></div>
+      <div class="header-circle-1"></div>
+      <div class="header-circle-2"></div>
+      
+      <div class="header-topstrip">
+        <div class="logo-wrap">
+          <img src="logonew.png" alt="EduCasheer" class="logo-img">
+          <div class="logo-tagline">Empowering Future Developers</div>
+        </div>
+        <div class="header-badges">
+          <span class="badge badge-blue">6 months</span>
+          <span class="badge badge-outline">Beginner to Intermediate</span>
+        </div>
+      </div>
+      
+      <div class="header-hero">
+        <div class="hero-left">
+          <div class="eyebrow">Mathematics for Computer Science</div>
+          <h1 class="hero-title">
+            Mathematics for Computer Science
+            <span class="accent">Discrete Structures, Proofs & Essential Tools</span>
+          </h1>
+          <p class="hero-desc">Master proof techniques, discrete structures, and apply math to CS problems. Build analytical skills for algorithms, DSA, and advanced topics like ML.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <div>
+              <div class="stat-val">24 weeks</div>
+              <div class="stat-label">Duration</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <div>
+              <div class="stat-val">10 Modules</div>
+              <div class="stat-label">Comprehensive</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <div>
+              <div class="stat-val">4-6 hrs/week</div>
+              <div class="stat-label">Commitment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header-bar"></div>
+    </div>
+
+    <!-- Body Content -->
+    <div class="body">
+      <!-- Course Overview -->
+      <div class="section-label">Course Objectives</div>
+      
+      <div class="outcome-grid">
+        <div class="outcome-card">
+          <div class="outcome-text">Master proof techniques (direct, contradiction, induction)</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-text">Understand discrete structures (sets, relations, graphs)</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-text">Apply mathematics to CS problems & algorithms</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-text">Build analytical skills for complexity analysis</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-text">Prepare for interviews (LeetCode, technical rounds)</div>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-text">Foundation for ML, cryptography & advanced CS topics</div>
+        </div>
+      </div>
+
+      <!-- Target Audience -->
+      <div class="section-label">Who Should Enroll</div>
+      <div class="enroll-grid">
+        <div class="enroll-card">
+          <div class="enroll-title">CS Beginners</div>
+          <div class="enroll-desc">Starting CS journey, need strong math foundation</div>
+        </div>
+        <div class="enroll-card">
+          <div class="enroll-title">DSA Learners</div>
+          <div class="enroll-desc">Need math for algorithms and problem-solving</div>
+        </div>
+        <div class="enroll-card">
+          <div class="enroll-title">Interview Prep</div>
+          <div class="enroll-desc">Preparing for technical interviews & placements</div>
+        </div>
+        <div class="enroll-card">
+          <div class="enroll-title">Career Advancers</div>
+          <div class="enroll-desc">Building foundation for ML, cryptography, theory</div>
+        </div>
+      </div>
+
+      <!-- Course Modules -->
+      <div class="section-label">Course Modules</div>
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 01</span>
+            <span class="module-icon">🔷</span>
+          </div>
+          <div class="module-name">Logic & Proof Techniques</div>
+          <div class="module-tags">
+            <span class="tag">Propositional logic</span>
+            <span class="tag">Proof methods</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 02</span>
+            <span class="module-icon">🔗</span>
+          </div>
+          <div class="module-name">Sets, Functions & Relations</div>
+          <div class="module-tags">
+            <span class="tag">Cardinality</span>
+            <span class="tag">Hash functions</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 03</span>
+            <span class="module-icon">🔄</span>
+          </div>
+          <div class="module-name">Mathematical Induction & Recursion</div>
+          <div class="module-tags">
+            <span class="tag">Weak/strong induction</span>
+            <span class="tag">Recursion</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 04</span>
+            <span class="module-icon">🔢</span>
+          </div>
+          <div class="module-name">Counting & Combinatorics</div>
+          <div class="module-tags">
+            <span class="tag">Permutations</span>
+            <span class="tag">Binomial theorem</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 05</span>
+            <span class="module-icon">🔐</span>
+          </div>
+          <div class="module-name">Elementary Number Theory</div>
+          <div class="module-tags">
+            <span class="tag">Modular arithmetic</span>
+            <span class="tag">RSA intro</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 06</span>
+            <span class="module-icon">🕸️</span>
+          </div>
+          <div class="module-name">Graph Theory Basics</div>
+          <div class="module-tags">
+            <span class="tag">BFS/DFS</span>
+            <span class="tag">Trees</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 07</span>
+            <span class="module-icon">📈</span>
+          </div>
+          <div class="module-name">Advanced Discrete Structures</div>
+          <div class="module-tags">
+            <span class="tag">Big-O notation</span>
+            <span class="tag">Recurrences</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 08</span>
+            <span class="module-icon">📊</span>
+          </div>
+          <div class="module-name">Linear Algebra Essentials</div>
+          <div class="module-tags">
+            <span class="tag">Matrices</span>
+            <span class="tag">Eigenvalues</span>
+            <span class="tag">3 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 09</span>
+            <span class="module-icon">🎲</span>
+          </div>
+          <div class="module-name">Probability & Statistics Basics</div>
+          <div class="module-tags">
+            <span class="tag">Random variables</span>
+            <span class="tag">Expectation</span>
+            <span class="tag">2 weeks</span>
+          </div>
+        </div>
+        
+        <div class="module-card">
+          <div class="module-top">
+            <span class="module-num">MODULE 10</span>
+            <span class="module-icon">🚀</span>
+          </div>
+          <div class="module-name">Applications & Integration</div>
+          <div class="module-tags">
+            <span class="tag">Cryptography</span>
+            <span class="tag">Algorithm analysis</span>
+            <span class="tag">2 weeks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools & Technologies -->
+      <div class="section-label">Tools & Platforms</div>
+      <div class="tools-wrap">
+        <span class="tool-chip tc-blue">LaTeX</span>
+        <span class="tool-chip tc-teal">Python</span>
+        <span class="tool-chip tc-cyan">NumPy</span>
+        <span class="tool-chip tc-orange">MIT OCW</span>
+        <span class="tool-chip tc-green">Discrete Math</span>
+        <span class="tool-chip tc-indigo">CLRS</span>
+        <span class="tool-chip tc-amber">LeetCode</span>
+        <span class="tool-chip tc-slate">GitHub</span>
+      </div>
+
+      <!-- Assessment -->
+      <div class="section-label">Assessment Breakdown</div>
+      <div class="assessment-row">
+        <div class="assess-card">
+          <div class="assess-num">25%</div>
+          <div class="assess-label">Quizzes/Proofs</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-num">40%</div>
+          <div class="assess-label">Problem Sets</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-num">25%</div>
+          <div class="assess-label">CS Projects</div>
+        </div>
+        <div class="assess-card">
+          <div class="assess-num">10%</div>
+          <div class="assess-label">Final Exam</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-bg-gradient"></div>
+      <div class="footer-decor-1"></div>
+      <div class="footer-decor-2"></div>
+      
+      <div class="footer-brand">
+        <img src="logonew.png" alt="EduCasheer" class="footer-logo">
+        <div class="footer-brand-text">
+          <div class="footer-name">Edu<span>Casheer</span></div>
+          <div class="footer-tagline">Learn. Build. Succeed.</div>
+        </div>
+      </div>
+      
+      <div class="footer-divider"></div>
+      
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span class="footer-contact-text">7051591654</span>
+          <span class="footer-contact-text">7889681275</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📧</span>
+          <span class="footer-contact-text">educasheer21@gmail.in</span>
+        </div>
+      </div>
+      
+      <div class="footer-qr">
+        <img src="QRcodes/📐 Mathematics for Computer Science.png" alt="QR Code" class="footer-qr-img">
+        <span class="footer-qr-label">Scan to Enroll</span>
+      </div>
+      
+      <div class="footer-cta">
+        <span class="footer-cta-label">Ready to Start?</span>
+        <span class="footer-cta-url">EduCasheer.in</span>
+        <span class="footer-badge">Math for CS Course</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
